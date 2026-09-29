@@ -1,0 +1,75 @@
+# 이벤트 사전
+
+앱이 PostHog로 보내는 이벤트 18개다. 영역별로 나눴다.
+
+- 정본은 저장소 코드다. 여기와 다르면 코드가 맞다.
+- 값은 모두 문자열 또는 참/거짓이다. 숫자 값은 없다.
+
+## 가입 · 로그인
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `entry_screen_viewed` | 가입 과정의 화면이 열릴 때 | `screen` — `onboarding` · `login` · `verification-code` · `language-select` · `journey-entry` |
+| `entry_login_method_selected` | 로그인 수단을 누를 때 | `method` — `phone` · `google` · `apple` · `facebook` |
+| `entry_completed` | 「여정 시작하기」를 누를 때 | 없음 |
+
+## 스페셜 유닛 — 메신저
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `messenger_unit_opened` | 메신저를 열 때 | `unitId`, `entrySource`, (여정에서 열면) `entryStatus` |
+| `messenger_unit_completed` | 끝까지 했을 때 | `unitId`, `entrySource` |
+| `messenger_unit_exited_incomplete` | 끝내기 전에 나갈 때 | `unitId`, `entrySource` |
+
+## 스페셜 유닛 — 비주얼 노벨
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `visual_novel_unit_opened` | 비주얼 노벨을 열 때 | `unitId`, `entrySource`, (여정에서 열면) `entryStatus` · `entryBeatId` |
+| `visual_novel_unit_completed` | 마지막 장면을 끝냈을 때 | `unitId`, `entrySource` |
+| `visual_novel_unit_exited_incomplete` | 끝내기 전에 나갈 때 | `unitId`, `beatId`(나간 장면), `entrySource` |
+| `visual_novel_unit_replay_started` | 끝낸 유닛을 다시 볼 때 | `unitId`, `entrySource` |
+
+## 스페셜 유닛 — 전화
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `phone_call_unit_opened` | 전화를 열 때 | `unitId`, `entrySource`, (여정에서 열면) `entryStatus` |
+
+전화는 **완료 · 이탈 이벤트가 없다.**
+
+## 알림
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `notifications_opened` | 알림 버튼을 누를 때 | 없음 |
+| `notification_item_tapped` | 알림 항목을 누를 때 | `notificationId`, `target` |
+| `notification_item_deleted` | 알림 항목을 지울 때 | `notificationId`, `target` |
+
+## 설정
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `settings_opened` | 설정 탭으로 옮길 때(같은 탭을 다시 누르면 없음) | 없음 |
+| `profile_opened` | 「사용자 프로필」을 누를 때 | 없음 |
+| `terms_opened` | 「개인정보 보호 및 약관」을 누를 때 | 없음 |
+| `session_option_changed` | 설정 스위치를 누를 때 | `option` — `auto-play-audio` · `show-transcript`, `value` — 바뀐 뒤 값 |
+
+## 값 풀이
+
+| 값 | 뜻 |
+|---|---|
+| `entrySource` | 어디서 열었나 — `journey`(여정 맵 · 알림) · `roleplay`(롤플레이 탭) |
+| `entryStatus` | 열 때 그 유닛의 상태 — `available` · `completed` |
+| `target` | 알림이 데려가는 곳 — `messenger` · `phone-call` · `visual-novel` · `roleplay-list` |
+
+## 모든 이벤트에 붙는 값
+
+| 값 | 뜻 |
+|---|---|
+| `distinct_id` | 이 앱 실행의 익명 ID. **앱을 켤 때마다 바뀐다** |
+| `$session_id` | 세션 ID. 30분 쉬거나 앱을 다시 켜면 바뀐다 |
+| `$lib` | 늘 `libitums-lynx` — 이 앱에서 왔다는 표시 |
+| `$lib_version` | 분석 라이브러리 버전 |
+
+위치 · 기기 모델 · OS 버전은 보내지 않는다.
