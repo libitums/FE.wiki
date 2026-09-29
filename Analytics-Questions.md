@@ -23,11 +23,11 @@
 | Q6 | 롤플레이로 연습하러 오나 | 🟢 |
 | Q7 | 알림이 행동으로 이어지나 | 🟢 |
 | Q8 | 학습 설정을 바꾸나 | 🟡 |
-| Q9 | 사람들이 다시 돌아오나 | 🔴 |
+| Q9 | 사람들이 다시 돌아오나 | 🟡 |
 | Q10 | 에피소드를 어디까지 진행하나 | 🔴 |
 | Q11 | 서사 표지를 건너뛰나 | 🟡 |
 
-Q1–Q8은 대시보드 「[Duru 제품 분석](https://us.posthog.com/project/632540/dashboard/2147914)」에 모여 있다.
+Q1–Q9 · Q11은 대시보드 「[Duru 제품 분석](https://us.posthog.com/project/632540/dashboard/2147914)」에 모여 있다.
 
 ---
 
@@ -91,10 +91,14 @@ Q1–Q8은 대시보드 「[Duru 제품 분석](https://us.posthog.com/project/6
 - **주의** — 「바꾼 횟수」만 안다. 지금 켜 둔 사람의 비율은 알 수 없다.
 - **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/MGxpgzgf)
 
-## Q9. 사람들이 다시 돌아오나 🔴
+## Q9. 사람들이 다시 돌아오나 🟡
 
 - **왜** — 학습 습관이 생기는지는 핵심 지표다.
-- **막힌 것** — 앱을 켤 때마다 새 사람이 된다. 로그인 사용자 연결(#149 · #150 뒤) 전까지 답할 수 없다.
+- **이벤트** — `$identify`(로그인 · 로그인된 채 앱을 켬)
+- **PostHog** — Retention, 주 단위 8주. 시작 · 돌아옴 둘 다 `$identify`
+- **주의** — 로그인한 사용자만 들어간다. 앱 열림 이벤트가 없어 `$identify`로 대신 본다 — 「앱을
+  켰다」는 알지만 「학습을 했다」는 아니다. 학습으로 보려면 돌아옴을 유닛 열림 이벤트로 바꾼다.
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/vhGpjvWp)
 
 ## Q10. 에피소드를 어디까지 진행하나 🔴
 
@@ -108,7 +112,7 @@ Q1–Q8은 대시보드 「[Duru 제품 분석](https://us.posthog.com/project/6
 - **PostHog** — Funnels 둘. 건너뛰기(viewed → skipped)와 끝까지 보기(viewed → continued → prologue_completed). Breakdown `episodeId`
 - **주의** — 표지는 에피소드의 첫 유닛이고 앱을 켤 때마다 다시 지나야 한다. 두 번째부터는 건너뛰기 쉬워 비율이 높게 나온다. 서사가 없는
   에피소드는 `Next`도 곧장 유닛으로 가므로 `hasPrologue = true`만 비교한다.
-- **인사이트** — 아직 없다. 운영 이벤트가 들어오면 만든다.
+- **인사이트** — [건너뛰기](https://us.posthog.com/project/632540/insights/mbj5uSPB) · [끝까지 보기](https://us.posthog.com/project/632540/insights/bFR2oHR3)
 
 ---
 
