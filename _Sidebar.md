@@ -15,3 +15,9 @@
 - [기록 목록](Performance-Reports)
 - [주요 발견과 정정](Performance-Findings)
 - [측정 방법과 지표](Performance-Method)
+
+**개인정보 · 약관**
+- [개요](Legal)
+- [Privacy Policy (draft)](Legal-Privacy-Policy)
+- [Terms of Use (draft)](Legal-Terms-of-Use)
+- [검토 결과](Legal-Review)
