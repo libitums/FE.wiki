@@ -25,6 +25,9 @@
 | Q8 | 학습 설정을 바꾸나 | 🟡 |
 | Q9 | 사람들이 다시 돌아오나 | 🔴 |
 | Q10 | 에피소드를 어디까지 진행하나 | 🔴 |
+| Q11 | 서사 표지를 건너뛰나 | 🔴 |
+
+Q1–Q8은 대시보드 「[Duru 제품 분석](https://us.posthog.com/project/632540/dashboard/2147914)」에 모여 있다.
 
 ---
 
@@ -34,6 +37,7 @@
 - **이벤트** — `entry_screen_viewed`(`screen` = `onboarding` → `login`) → `entry_login_method_selected` → `entry_completed`
 - **PostHog** — Funnels. 1 · 2단계에 `screen` 필터를 건다. 전환 기간은 1시간.
 - **주의** — 앱을 다시 켜면 새 사람이 된다. 「사람 수」가 아니라 「앱 실행 횟수」 기준 전환율로 읽는다.
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/T2brdHJT)
 
 ## Q2. 어떤 로그인 수단을 쓰나 🟢
 
@@ -41,6 +45,7 @@
 - **이벤트** — `entry_login_method_selected`
 - **PostHog** — Trends, Breakdown `method`
 - **주의** — 「고른 수」다. 로그인 성공 수가 아니다.
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/ceBXQ9w4)
 
 ## Q3. 스페셜 유닛을 끝까지 하나 🟢
 
@@ -48,30 +53,35 @@
 - **이벤트** — `messenger_unit_opened` → `messenger_unit_completed` (비주얼 노벨도 같은 짝)
 - **PostHog** — Funnels, Breakdown `unitId`. 여정 · 롤플레이를 나누려면 `entrySource`
 - **주의** — 전화는 완료 이벤트가 없어 답할 수 없다.
+- **인사이트** — [메신저](https://us.posthog.com/project/632540/insights/qaKGsyoU) · [비주얼 노벨](https://us.posthog.com/project/632540/insights/KkwRRJku)
 
 ## Q4. 비주얼 노벨은 어느 장면에서 그만두나 🟢
 
 - **왜** — 이탈이 몰리는 장면을 고친다.
 - **이벤트** — `visual_novel_unit_exited_incomplete`
 - **PostHog** — Trends, Breakdown `beatId`. 유닛별로 보려면 `unitId` 필터
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/ABSXfJzi)
 
 ## Q5. 끝낸 비주얼 노벨을 다시 보나 🟢
 
 - **왜** — 다시 보기 기능이 쓰이는지 본다.
 - **이벤트** — `visual_novel_unit_replay_started`, `visual_novel_unit_completed`
 - **PostHog** — Trends, 두 이벤트를 한 그래프에
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/AZl1RUwo)
 
 ## Q6. 롤플레이로 연습하러 오나 🟢
 
 - **왜** — 여정 밖 연습(롤플레이 탭)이 쓰이는지 본다.
 - **이벤트** — `messenger_unit_opened`, `visual_novel_unit_opened`, `phone_call_unit_opened`
 - **PostHog** — Trends, Breakdown `entrySource`(`journey` · `roleplay`)
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/lh2yvjiF)
 
 ## Q7. 알림이 행동으로 이어지나 🟢
 
 - **왜** — 알림 목록이 학습으로 데려가는지 본다.
 - **이벤트** — `notifications_opened` → `notification_item_tapped`
 - **PostHog** — Funnels. 어떤 알림이 잘 눌리는지는 Breakdown `target`
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/qJIgerxW)
 
 ## Q8. 학습 설정을 바꾸나 🟡
 
@@ -79,6 +89,7 @@
 - **이벤트** — `session_option_changed`
 - **PostHog** — Trends, Breakdown `option`, `value`
 - **주의** — 「바꾼 횟수」만 안다. 지금 켜 둔 사람의 비율은 알 수 없다.
+- **인사이트** — [PostHog에서 보기](https://us.posthog.com/project/632540/insights/MGxpgzgf)
 
 ## Q9. 사람들이 다시 돌아오나 🔴
 
@@ -89,6 +100,14 @@
 
 - **왜** — 어느 에피소드 · 스텝에서 멈추는지 본다.
 - **막힌 것** — 일반 학습 스텝 · 에피소드 진행 이벤트가 없다. 이벤트를 더해야 한다.
+
+## Q11. 서사 표지를 건너뛰나 🔴
+
+- **왜** — 에피소드 서사(표지 → 서사 전개)를 보는지, 건너뛰고 유닛으로 가는지 본다.
+- **막힌 것** — 표지 화면에 이벤트가 없다. 표지 열림 · 건너뛰기 · `Next` · 뒤로 나가기 · 서사 완료
+  이벤트를 더해야 한다(#152 뒤 별도 PR).
+- **주의(이벤트가 생긴 뒤)** — 표지는 앱을 켤 때마다 다시 뜬다. 두 번째부터는 건너뛰기 쉬워 비율이
+  높게 나온다. 서사가 없는 에피소드는 `Next`도 곧장 유닛으로 가므로 서사가 있는 에피소드만 비교한다.
 
 ---
 
