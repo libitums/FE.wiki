@@ -71,5 +71,6 @@
 | `$session_id` | 세션 ID. 30분 쉬거나 앱을 다시 켜면 바뀐다 |
 | `$lib` | 늘 `libitums-lynx` — 이 앱에서 왔다는 표시 |
 | `$lib_version` | 분석 라이브러리 버전 |
+| `environment` | 어디서 났나 — `production`(배포된 앱) · `development`(개발 · 시뮬레이터). **분석은 `production`만 본다** |
 
 위치 · 기기 모델 · OS 버전은 보내지 않는다.

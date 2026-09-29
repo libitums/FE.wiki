@@ -11,7 +11,7 @@
 | 질문 | [Q번호](Analytics-Questions) 질문 |
 | 작성자 | |
 | 기간 | YYYY-MM-DD ~ YYYY-MM-DD (KST) |
-| 필터 | 예: 운영 프로젝트, `$lib = libitums-lynx`, 테스트 기간 제외 |
+| 필터 | 예: `environment = production`, `$lib = libitums-lynx` |
 | 인사이트 | PostHog 링크 |
 
 ## 결과

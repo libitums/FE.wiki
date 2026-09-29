@@ -8,6 +8,8 @@
 
 ```sh
 PUBLIC_POSTHOG_KEY=phc_<프로젝트 API 키>
+# 배포 번들을 만드는 곳에만 둔다. 개발자 기기에는 두지 않는다.
+PUBLIC_ANALYTICS_ENVIRONMENT=production
 ```
 
 - 값은 PostHog **Project settings → Project API Key**(`phc_`로 시작)다.
@@ -16,16 +18,33 @@ PUBLIC_POSTHOG_KEY=phc_<프로젝트 API 키>
 - 키는 빌드할 때 들어간다. 바꾸면 다시 빌드한다(`pnpm dev`, 호스트 앱이면 `pnpm bundle:host`).
 - 배포 번들을 만드는 곳에도 이 파일이 있어야 운영 앱이 보낸다.
 
+## 개발 · 운영 구분
+
+PostHog 프로젝트는 **하나**다(무료 요금제는 프로젝트 1개). 개발과 운영 이벤트가 같은 곳에 쌓이고,
+모든 이벤트에 붙는 `environment` 값으로 가른다.
+
+| `.env.local`의 `PUBLIC_ANALYTICS_ENVIRONMENT` | 이벤트의 `environment` |
+|---|---|
+| `production` | `production` |
+| 없음 · 그 밖의 값 | `development` |
+
+- `production`은 **배포 번들을 만드는 곳에만** 둔다. 빠뜨리면 운영 이벤트가 `development`로 찍히고,
+  이미 들어간 값은 고칠 수 없다.
+- 빌드 방식(`pnpm dev` · `pnpm bundle:host`)과는 상관없다. 이 값만 본다.
+- PostHog **Project settings → Filter out internal and test users**에 `environment = production`을
+  걸어 둔다. 인사이트를 만들 때 이 필터를 켠다.
+
 ## 권장 설정
 
 | 설정 | 권장 | 이유 |
 |---|---|---|
-| 개발 · 운영 프로젝트 | 나눈다(키 둘) | 개발 중 조작이 운영 수치에 섞이지 않게 |
+| 내부 · 테스트 사용자 필터 | `environment = production` | 프로젝트가 하나라 개발 중 조작이 같은 곳에 쌓인다 |
 | Discard client IP data | 켠다 | 요청의 IP가 PostHog에 닿는다. 저장하지 않으려면 이 설정 |
 
 ## 테스트 데이터
 
-운영 프로젝트에 들어간 테스트 이벤트다. 분석할 때 뺀다.
+`environment` 값이 생기기 전에 들어간 테스트 이벤트다. 이 값이 없어서 `environment = production`
+필터로 함께 빠진다. 필터 없이 볼 때만 따로 뺀다.
 
 | 날짜 · 시각 (KST) | 건수 | 무엇 |
 |---|---|---|

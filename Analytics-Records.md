@@ -21,5 +21,5 @@
 ## 적기 전에 확인
 
 - [한계](Analytics-Limits)에 걸리는 수치(사용자 수 · 리텐션 등)를 결론으로 쓰지 않았나
-- 개발 · 테스트 트래픽을 뺐나([설정 · 운영](Analytics-Setup) 「테스트 데이터」)
+- 개발 · 테스트 트래픽을 뺐나 — `environment = production` 필터([설정 · 운영](Analytics-Setup) 「개발 · 운영 구분」)
 - PostHog 인사이트 링크를 남겼나
