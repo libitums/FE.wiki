@@ -17,7 +17,7 @@
 |---|---|---|---|
 | Q1 | 새 사용자는 가입 과정 어디서 빠지나 | 🟡 | [가입 퍼널 단계별 이탈](https://us.posthog.com/project/632540/insights/T2brdHJT) |
 | Q2 | 어떤 로그인 수단을 쓰나 | 🟢 | [로그인 수단 선택 현황](https://us.posthog.com/project/632540/insights/ceBXQ9w4) |
-| Q3 | 스페셜 유닛을 끝까지 하나 | 🟢 (전화 제외) | [메신저 유닛 완료율(서사)](https://us.posthog.com/project/632540/insights/qaKGsyoU) · [비주얼 노벨 유닛 완료율(서사)](https://us.posthog.com/project/632540/insights/KkwRRJku) |
+| Q3 | 스페셜 유닛을 끝까지 하나 | 🟢 (전화 제외) | [메신저 유닛 완료율(스페셜 유닛)](https://us.posthog.com/project/632540/insights/qaKGsyoU) · [비주얼 노벨 유닛 완료율(스페셜 유닛)](https://us.posthog.com/project/632540/insights/KkwRRJku) |
 | Q4 | 비주얼 노벨은 어느 장면에서 그만두나 | 🟢 | [비주얼 노벨 중도 이탈 장면](https://us.posthog.com/project/632540/insights/ABSXfJzi) |
 | Q5 | 끝낸 비주얼 노벨을 다시 보나 | 🟢 | [비주얼 노벨 다시 보기](https://us.posthog.com/project/632540/insights/AZl1RUwo) |
 | Q6 | 롤플레이로 연습하러 오나 | 🟢 | [스페셜 유닛 진입 경로](https://us.posthog.com/project/632540/insights/lh2yvjiF) |
@@ -53,7 +53,7 @@
 - **이벤트** — `messenger_unit_opened` → `messenger_unit_completed` (비주얼 노벨도 같은 짝)
 - **PostHog** — Funnels, Breakdown `unitId`. 여정 · 롤플레이를 나누려면 `entrySource`
 - **주의** — 전화는 완료 이벤트가 없어 답할 수 없다.
-- **인사이트** — [메신저 유닛 완료율(서사)](https://us.posthog.com/project/632540/insights/qaKGsyoU) · [비주얼 노벨 유닛 완료율(서사)](https://us.posthog.com/project/632540/insights/KkwRRJku)
+- **인사이트** — [메신저 유닛 완료율(스페셜 유닛)](https://us.posthog.com/project/632540/insights/qaKGsyoU) · [비주얼 노벨 유닛 완료율(스페셜 유닛)](https://us.posthog.com/project/632540/insights/KkwRRJku)
 
 ## Q4. 비주얼 노벨은 어느 장면에서 그만두나 🟢
 
