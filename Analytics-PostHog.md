@@ -9,7 +9,7 @@ Duru 앱의 사용 데이터를 PostHog로 모아 **무엇을 알고 싶은지 �
 | 수집 | 2026-09-29 main에 머지(#152 · #155 · #156). 운영 앱은 키와 `PUBLIC_ANALYTICS_ENVIRONMENT=production`을 넣은 배포부터 보낸다 — 그전까지 운영 이벤트 0건 |
 | 수신 확인 | 2026-09-29 시뮬레이터에서 실제 키로 확인(응답 200) |
 | 사용자 식별 | 로그인한 사용자는 식별된다(2026-09-29, #160). 로그인 전 구간은 여전히 실행마다 새 사람이다 ([한계](Analytics-Limits)) |
-| 대시보드 | [Duru 제품 분석](https://us.posthog.com/project/632540/dashboard/2147914) — 분석 질문 Q1–Q9 · Q11. 운영 이벤트가 들어오기 전까지 비어 있다 |
+| 대시보드 | [Duru 제품 분석](https://us.posthog.com/project/632540/dashboard/2147914) — 인사이트 12개. 질문과 인사이트 이름의 대응은 [분석 질문](Analytics-Questions)의 표에 있다. 운영 이벤트가 들어오기 전까지 비어 있다 |
 
 ## 페이지
 
