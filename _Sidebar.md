@@ -8,3 +8,10 @@
 - [이벤트 사전](Analytics-Events)
 - [한계](Analytics-Limits)
 - [설정 · 운영](Analytics-Setup)
+
+**성능**
+- [개요](Performance)
+- [추이](Performance-Trend)
+- [기록 목록](Performance-Reports)
+- [주요 발견과 정정](Performance-Findings)
+- [측정 방법과 지표](Performance-Method)
