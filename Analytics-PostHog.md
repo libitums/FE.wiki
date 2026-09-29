@@ -6,7 +6,7 @@ Duru 앱의 사용 데이터를 PostHog로 모아 **무엇을 알고 싶은지 �
 
 | 항목 | 상태 |
 |---|---|
-| 수집 | PR [#152](https://github.com/libitums/FE/pull/152) 머지 전 — 운영 앱에서는 아직 0건 |
+| 수집 | 2026-09-29 main에 머지(#152 · #155 · #156). 운영 앱은 키와 `PUBLIC_ANALYTICS_ENVIRONMENT=production`을 넣은 배포부터 보낸다 — 그전까지 운영 이벤트 0건 |
 | 수신 확인 | 2026-09-29 시뮬레이터에서 실제 키로 확인(응답 200) |
 | 사용자 식별 | 앱을 켤 때마다 새 사람으로 잡힌다 — 로그인 연결 전까지 ([한계](Analytics-Limits)) |
 | 대시보드 | [Duru 제품 분석](https://us.posthog.com/project/632540/dashboard/2147914) — 분석 질문 Q1–Q8. 운영 이벤트가 들어오기 전까지 비어 있다 |
@@ -17,7 +17,7 @@ Duru 앱의 사용 데이터를 PostHog로 모아 **무엇을 알고 싶은지 �
 |---|---|---|
 | [분석 질문](Analytics-Questions) | 알고 싶은 질문과 PostHog에서 보는 법 | 분석하는 사람 |
 | [분석 기록](Analytics-Records) | 돌려 본 분석의 결과 모음 | 모두 |
-| [이벤트 사전](Analytics-Events) | 앱이 보내는 이벤트 18개 | 분석 · 개발 |
+| [이벤트 사전](Analytics-Events) | 앱이 보내는 이벤트 23개 | 분석 · 개발 |
 | [한계](Analytics-Limits) | 지금 믿으면 안 되는 수치, 결정 대기 | 모두 |
 | [설정 · 운영](Analytics-Setup) | 키 설정, 개발 · 운영 분리, 확인 이력 | 개발 |
 
@@ -31,4 +31,4 @@ Duru 앱의 사용 데이터를 PostHog로 모아 **무엇을 알고 싶은지 �
 
 - 이벤트 이름과 값의 정본은 저장소 코드다. 이 위키와 다르면 코드가 맞다.
 - 앱에 이벤트가 늘거나 줄면 **같은 PR에서** [이벤트 사전](Analytics-Events)을 고친다.
-- 결정 배경은 저장소 `docs/adr/0029-product-analytics-posthog.md`에 있다(#152 머지 뒤 main에서 열린다).
+- 결정 배경은 저장소 `docs/adr/0029-product-analytics-posthog.md`에 있다.

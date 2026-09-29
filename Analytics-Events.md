@@ -1,6 +1,6 @@
 # 이벤트 사전
 
-앱이 PostHog로 보내는 이벤트 18개다. 영역별로 나눴다.
+앱이 PostHog로 보내는 이벤트 23개다. 영역별로 나눴다.
 
 - 정본은 저장소 코드다. 여기와 다르면 코드가 맞다.
 - 값은 모두 문자열 또는 참/거짓이다. 숫자 값은 없다.
@@ -55,12 +55,26 @@
 | `terms_opened` | 「개인정보 보호 및 약관」을 누를 때 | 없음 |
 | `session_option_changed` | 설정 스위치를 누를 때 | `option` — `auto-play-audio` · `show-transcript`, `value` — 바뀐 뒤 값 |
 
+## 서사 표지 · 서사
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `episode_intro_viewed` | 에피소드의 유닛을 처음 열어 표지가 설 때 | `episodeId`, `targetKind`(누른 유닛의 종류) |
+| `episode_intro_skipped` | 확인 모달에서 「건너뛰기」를 고를 때 | `episodeId` |
+| `episode_intro_continued` | `Next`를 누를 때 | `episodeId`, `hasPrologue`(서사가 있나) |
+| `episode_intro_exited` | 표지나 서사에서 뒤로 나갈 때 | `episodeId`, `stage` — `intro` · `prologue` |
+| `episode_prologue_completed` | 서사를 끝까지 보고 하단 버튼을 누를 때 | `episodeId`, `prologueKind` — `call` · `messenger` · `visual-novel` |
+
+- `Skip`을 누른 것만으로는 아무것도 오지 않는다. 모달에서 「계속 보기」를 고른 횟수는 재지 않는다.
+- 표지는 **앱을 켤 때마다 다시 선다.** 같은 사람이 같은 표지를 여러 번 본다.
+
 ## 값 풀이
 
 | 값 | 뜻 |
 |---|---|
 | `entrySource` | 어디서 열었나 — `journey`(여정 맵 · 알림) · `roleplay`(롤플레이 탭) |
 | `entryStatus` | 열 때 그 유닛의 상태 — `available` · `completed` |
+| `targetKind` | 표지 뒤에 열릴 유닛의 종류 — `step`(일반 학습) · `messenger` · `phone-call` · `visual-novel` |
 | `target` | 알림이 데려가는 곳 — `messenger` · `phone-call` · `visual-novel` · `roleplay-list` |
 
 ## 모든 이벤트에 붙는 값

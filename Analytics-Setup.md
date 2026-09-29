@@ -8,8 +8,8 @@
 
 ```sh
 PUBLIC_POSTHOG_KEY=phc_<프로젝트 API 키>
-# 배포 번들을 만드는 곳에만 둔다. 개발자 기기에는 두지 않는다.
-PUBLIC_ANALYTICS_ENVIRONMENT=production
+# 배포 번들을 만드는 곳에서만 아래 줄의 주석을 푼다. 개발자 기기에서는 풀지 않는다.
+# PUBLIC_ANALYTICS_ENVIRONMENT=production
 ```
 
 - 값은 PostHog **Project settings → Project API Key**(`phc_`로 시작)다.
@@ -58,4 +58,4 @@ PostHog 프로젝트는 **하나**다(무료 요금제는 프로젝트 1개). �
 | 2026-09-29 | iOS 시뮬레이터 · 실제 키 | 이벤트 7건 모두 수신(응답 200) · 재실행하면 익명 ID가 바뀜 |
 | 2026-09-29 | iOS 시뮬레이터 · 로컬 서버(인터넷 끊김 흉내) | 끊긴 동안의 이벤트가 연결 뒤 스스로 도착 · 앱을 껐다 켜도 도착 |
 
-절차는 저장소 `docs/e2e/analytics.md`에 있다(#152 머지 뒤 main에서 열린다).
+절차는 저장소 `docs/e2e/analytics.md`에 있다.
