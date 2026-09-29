@@ -106,7 +106,7 @@ Q1–Q8은 대시보드 「[Duru 제품 분석](https://us.posthog.com/project/6
 - **왜** — 에피소드 서사(표지 → 서사 전개)를 보는지, 건너뛰고 유닛으로 가는지 본다.
 - **이벤트** — `episode_intro_viewed` → `episode_intro_skipped` 또는 `episode_intro_continued` → `episode_prologue_completed`
 - **PostHog** — Funnels 둘. 건너뛰기(viewed → skipped)와 끝까지 보기(viewed → continued → prologue_completed). Breakdown `episodeId`
-- **주의** — 표지는 앱을 켤 때마다 다시 선다. 두 번째부터는 건너뛰기 쉬워 비율이 높게 나온다. 서사가 없는
+- **주의** — 표지는 에피소드의 첫 유닛이고 앱을 켤 때마다 다시 지나야 한다. 두 번째부터는 건너뛰기 쉬워 비율이 높게 나온다. 서사가 없는
   에피소드는 `Next`도 곧장 유닛으로 가므로 `hasPrologue = true`만 비교한다.
 - **인사이트** — 아직 없다. 운영 이벤트가 들어오면 만든다.
 

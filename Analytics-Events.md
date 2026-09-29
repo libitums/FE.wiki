@@ -59,14 +59,15 @@
 
 | 이벤트 | 언제 | 함께 오는 값 |
 |---|---|---|
-| `episode_intro_viewed` | 에피소드의 유닛을 처음 열어 표지가 설 때 | `episodeId`, `targetKind`(누른 유닛의 종류) |
+| `episode_intro_viewed` | 여정 맵의 표지 항목을 눌러 표지가 설 때 | `episodeId` |
 | `episode_intro_skipped` | 확인 모달에서 「건너뛰기」를 고를 때 | `episodeId` |
 | `episode_intro_continued` | `Next`를 누를 때 | `episodeId`, `hasPrologue`(서사가 있나) |
 | `episode_intro_exited` | 표지나 서사에서 뒤로 나갈 때 | `episodeId`, `stage` — `intro` · `prologue` |
 | `episode_prologue_completed` | 서사를 끝까지 보고 하단 버튼을 누를 때 | `episodeId`, `prologueKind` — `call` · `messenger` · `visual-novel` |
 
 - `Skip`을 누른 것만으로는 아무것도 오지 않는다. 모달에서 「계속 보기」를 고른 횟수는 재지 않는다.
-- 표지는 **앱을 켤 때마다 다시 선다.** 같은 사람이 같은 표지를 여러 번 본다.
+- 표지는 에피소드의 **첫 유닛**이다. 끝내야 그 에피소드의 나머지가 열린다(#153).
+- 끝낸 표지는 저장되지 않아 **앱을 켤 때마다 다시 지난다.** 끝낸 표지를 맵에서 다시 열어도 `episode_intro_viewed`가 온다.
 
 ## 값 풀이
 
@@ -74,7 +75,6 @@
 |---|---|
 | `entrySource` | 어디서 열었나 — `journey`(여정 맵 · 알림) · `roleplay`(롤플레이 탭) |
 | `entryStatus` | 열 때 그 유닛의 상태 — `available` · `completed` |
-| `targetKind` | 표지 뒤에 열릴 유닛의 종류 — `step`(일반 학습) · `messenger` · `phone-call` · `visual-novel` |
 | `target` | 알림이 데려가는 곳 — `messenger` · `phone-call` · `visual-novel` · `roleplay-list` |
 
 ## 모든 이벤트에 붙는 값
