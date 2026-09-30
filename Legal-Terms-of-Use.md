@@ -41,7 +41,7 @@ The App is in development. We may change, suspend, or stop any part of it. We wi
 
 ## 7. Ending your use
 
-You can stop using the App and delete your account at any time in the App. We may suspend or end your access if you break these Terms.
+You can stop using the App and delete your account at any time in the App (Settings → Delete account). We may suspend or end your access if you break these Terms.
 
 ## 8. Disclaimers and liability
 

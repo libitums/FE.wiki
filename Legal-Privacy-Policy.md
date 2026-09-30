@@ -64,11 +64,11 @@ Because some providers are outside your country, your information may be transfe
 - Usage information: kept for up to 1 year after it is collected. After that it is no longer used for analysis.
 - Information on your device: until you delete the App.
 
-When you delete your account, we delete your account information without delay, unless we are required by law to keep it for a set period.
+When you delete your account, we delete your account information and learning progress without delay, unless we are required by law to keep it for a set period. If you signed in with Apple, we also revoke the App's access to your Apple account. [Usage information already collected: kept until the end of its retention period / deleted together — 검토 결과의 PostHog 결정에 따라 고른다.]
 
 ## 5. Your choices and rights
 
-You can ask us to access, correct, or delete your personal information, or to stop processing it. [How to delete your account in the App.] You can also email us at [Contact email]. We will respond within a reasonable time and as required by law.
+You can ask us to access, correct, or delete your personal information, or to stop processing it. You can delete your account at any time in the App under **Settings → Delete account**, and sign out under **Settings → Sign out**. You can also email us at [Contact email]. We will respond within a reasonable time and as required by law.
 
 You can revoke microphone or speech recognition permission at any time in your device's Settings.
 
