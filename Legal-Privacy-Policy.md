@@ -17,6 +17,7 @@
 | P7 | 4절 | 푸시 토큰 보존과 Apple 철회가 없다 | 목록에 *Push token and the last time you opened the App: until you sign out on that device, delete your account, or the token stops being valid (for example, after you delete the App).* 를 더하고, 마지막 문단 끝에 *If you signed in with Apple, we also revoke the App's access to your Apple account.* 를 더한다(계정 삭제 함수가 실제로 철회한다, #165) |
 | P8 | 5절 Device permissions | 알림 끄기가 없다 | 끝에 *You can turn notifications on or off at any time under Settings > Notifications in the App, which opens your device's notification settings for the App.* |
 | P9 | 5절 Usage analytics | **지켜야 할 약속이다** — 요청하면 PostHog의 그 사용자 기록을 지운다. 지금은 손으로 해야 한다(PostHog에서 person 삭제) | 그대로 두되, 요청이 오면 할 일을 [Legal](Legal)의 운영 체크리스트에 둔다 |
+| P10 | 1절 · 3절 · 4절 | **학습 진행과 학습한 날짜가 서버에 저장된다**(PR #180, ADR-0035 — 적용 뒤부터) | 1절에 소제목 **Learning progress** + *We store your learning progress (which lessons and story units you have completed) and the dates on which you completed at least one activity, linked to your user ID, so that your progress and learning streak carry over between devices.* 3절 Supabase 행 Information 끝에 *, learning progress and study dates*. 4절에 *Learning progress and study dates: until you delete your account.* |
 
 ## 현재 본문 (Notion 사본, 2026-09-30)
 
