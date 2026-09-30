@@ -45,6 +45,7 @@
 | `notifications_opened` | 알림 버튼을 누를 때 | 없음 |
 | `notification_item_tapped` | 알림 항목을 누를 때 | `notificationId`, `target` |
 | `notification_item_deleted` | 알림 항목을 지울 때 | `notificationId`, `target` |
+| `push_notification_opened` | 휴대폰 알림(서버 푸시)을 눌러 앱이 그 화면으로 갈 때 — 목적지를 못 읽으면 내지 않는다 (PR #171) | `target`(`journey-map` · `notifications` · `roleplay-list` · `messenger` · `phone-call` · `visual-novel`) |
 
 ## 설정
 
@@ -52,6 +53,7 @@
 |---|---|---|
 | `settings_opened` | 설정 탭으로 옮길 때(같은 탭을 다시 누르면 없음) | 없음 |
 | `profile_opened` | 「사용자 프로필」을 누를 때 | 없음 |
+| `notification_settings_opened` | 설정의 「Notifications」를 누를 때 (PR #171) | 없음 |
 | `legal_document_opened` | 로그인의 동의 문구 링크나 설정의 `Privacy Policy` · `Terms of Use`를 누를 때 | `document`(`privacy-policy` · `terms-of-use`) · `source`(`login` · `settings`) |
 | `session_option_changed` | 설정 스위치를 누를 때 | `option` — `auto-play-audio` · `show-transcript`, `value` — 바뀐 뒤 값 |
 
