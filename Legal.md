@@ -36,6 +36,6 @@ App Store에 올리려면 **개인정보처리방침 URL이 필수**다(App Stor
 - [ ] 방침 URL을 App Store Connect(앱 정보 → 개인정보 처리방침 URL) · Google OAuth 동의 화면 · Meta 앱 설정(개인정보처리방침 URL · 데이터 삭제 안내 URL)에 넣는다.
 - [ ] 약관 URL을 App Store Connect 앱 설명 또는 EULA 칸에 넣는다.
 - [ ] 위키 초안과 Notion 본문이 다르면 Notion이 정본이다 — 고칠 때 둘 다 고친다.
-- [ ] 앱 안에서 닿게 한다 — 지금 로그인 화면의 「User Agreement & Privacy Policy」는 링크가 없고, 설정의 「Privacy and terms」는 자리표 본문이다. 외부 링크를 여는 수단도 없다([검토 결과](Legal-Review) B2).
+- [x] 앱 안에서 닿게 한다 — 로그인의 `Terms of Use` · `Privacy Policy` 링크와 설정의 두 항목이 Notion 문서를 앱 안 브라우저로 연다(PR #166, [검토 결과](Legal-Review) B2).
 - [ ] App Store 개인정보 라벨(App Privacy)을 [검토 결과](Legal-Review)의 표대로 채운다.
 - [ ] 수집 항목이 바뀌면(학습 기록 서버 저장, 결제, 푸시 등) 방침을 고치고 효력일을 바꾼다.

@@ -52,7 +52,7 @@
 |---|---|---|
 | `settings_opened` | 설정 탭으로 옮길 때(같은 탭을 다시 누르면 없음) | 없음 |
 | `profile_opened` | 「사용자 프로필」을 누를 때 | 없음 |
-| `terms_opened` | 「개인정보 보호 및 약관」을 누를 때 | 없음 |
+| `legal_document_opened` | 로그인의 동의 문구 링크나 설정의 `Privacy Policy` · `Terms of Use`를 누를 때 | `document`(`privacy-policy` · `terms-of-use`) · `source`(`login` · `settings`) |
 | `session_option_changed` | 설정 스위치를 누를 때 | `option` — `auto-play-audio` · `show-transcript`, `value` — 바뀐 뒤 값 |
 
 ## 서사 표지 · 서사
