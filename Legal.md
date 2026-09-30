@@ -10,8 +10,8 @@ App Store에 올리려면 **개인정보처리방침 URL이 필수**다(App Stor
 
 | 페이지 | 무엇 | 어디에 |
 |---|---|---|
-| [Privacy Policy (draft)](Legal-Privacy-Policy) | 영어 개인정보처리방침 초안 | Notion에 붙여 호스팅 → App Store Connect URL |
-| [Terms of Use (draft)](Legal-Terms-of-Use) | 영어 이용약관 초안 | Notion에 붙여 호스팅 → 앱 설명 또는 EULA 칸 |
+| [Privacy Policy (draft)](Legal-Privacy-Policy) | 영어 개인정보처리방침 초안 | **게시됨** — [Notion](https://gregarious-pharaoh-bb6.notion.site/DURU-Privacy-Policy-3eb0c2540c01802cad91cc0430552402) (2026-09-30) |
+| [Terms of Use (draft)](Legal-Terms-of-Use) | 영어 이용약관 초안 | **게시됨** — [Notion](https://gregarious-pharaoh-bb6.notion.site/DURU-Term-of-Use-3eb0c2540c0180ef9072f0b447b3b468) (2026-09-30) |
 | [검토 결과](Legal-Review) | 앱 안 약관 화면 영어 초안의 검토 · 심사 전에 막힐 것 | 개발 |
 
 ## 게시 전에 채울 자리
@@ -30,7 +30,12 @@ App Store에 올리려면 **개인정보처리방침 URL이 필수**다(App Stor
 
 ## 호스팅 뒤 할 일
 
-- [ ] Notion 페이지를 공개(Share → Publish)하고 URL을 App Store Connect에 넣는다.
+- [x] Notion 페이지를 공개했다(2026-09-30).
+  - Privacy Policy: https://gregarious-pharaoh-bb6.notion.site/DURU-Privacy-Policy-3eb0c2540c01802cad91cc0430552402
+  - Terms of Use: https://gregarious-pharaoh-bb6.notion.site/DURU-Term-of-Use-3eb0c2540c0180ef9072f0b447b3b468
+- [ ] 방침 URL을 App Store Connect(앱 정보 → 개인정보 처리방침 URL) · Google OAuth 동의 화면 · Meta 앱 설정(개인정보처리방침 URL · 데이터 삭제 안내 URL)에 넣는다.
+- [ ] 약관 URL을 App Store Connect 앱 설명 또는 EULA 칸에 넣는다.
+- [ ] 위키 초안과 Notion 본문이 다르면 Notion이 정본이다 — 고칠 때 둘 다 고친다.
 - [ ] 앱 안에서 닿게 한다 — 지금 로그인 화면의 「User Agreement & Privacy Policy」는 링크가 없고, 설정의 「Privacy and terms」는 자리표 본문이다. 외부 링크를 여는 수단도 없다([검토 결과](Legal-Review) B2).
 - [ ] App Store 개인정보 라벨(App Privacy)을 [검토 결과](Legal-Review)의 표대로 채운다.
 - [ ] 수집 항목이 바뀌면(학습 기록 서버 저장, 결제, 푸시 등) 방침을 고치고 효력일을 바꾼다.

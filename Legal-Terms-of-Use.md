@@ -10,7 +10,7 @@
 
 Effective date: [Effective date]
 
-These Terms govern your use of the Duru app (the "App") provided by YEONWOONG JUNG, an individual developer ("we", "us"). By creating an account or using the App, you agree to these Terms and to our [Privacy Policy](Privacy Policy URL). If you do not agree, do not use the App.
+These Terms govern your use of the Duru app (the "App") provided by YEONWOONG JUNG, an individual developer ("we", "us"). By creating an account or using the App, you agree to these Terms and to our [Privacy Policy](https://gregarious-pharaoh-bb6.notion.site/DURU-Privacy-Policy-3eb0c2540c01802cad91cc0430552402). If you do not agree, do not use the App.
 
 ## 1. Eligibility
 
