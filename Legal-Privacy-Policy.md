@@ -18,6 +18,7 @@
 | P8 | 5절 Device permissions | 알림 끄기가 없다 | 끝에 *You can turn notifications on or off at any time under Settings > Notifications in the App, which opens your device's notification settings for the App.* |
 | P9 | 5절 Usage analytics | **지켜야 할 약속이다** — 요청하면 PostHog의 그 사용자 기록을 지운다. 지금은 손으로 해야 한다(PostHog에서 person 삭제) | 그대로 두되, 요청이 오면 할 일을 [Legal](Legal)의 운영 체크리스트에 둔다 |
 | P10 | 1절 · 3절 · 4절 | **학습 진행과 학습한 날짜가 서버에 저장된다**(PR #180, ADR-0035 — 적용 뒤부터) | 1절에 소제목 **Learning progress** + *We store your learning progress (which lessons and story units you have completed) and the dates on which you completed at least one activity, linked to your user ID, so that your progress and learning streak carry over between devices.* 3절 Supabase 행 Information 끝에 *, learning progress and study dates*. 4절에 *Learning progress and study dates: until you delete your account.* |
+| P11 | 1절 · 2절 · 3절 · 4절 | **피드백과 에피소드 설문 답을 저장한다**(ADR-0036 — 적용 뒤부터) | 1절에 소제목 **Feedback** + *If you send feedback or answer a short survey after an episode, we store your rating, any message you write, and the episode it is about, linked to your user ID. Please do not include personal information in your message.* 2절에 *To read your feedback and improve the App.* 3절 Supabase 행 Information 끝에 *, feedback*. 4절에 *Feedback: until you delete your account.* |
 
 ## 현재 본문 (Notion 사본, 2026-09-30)
 
