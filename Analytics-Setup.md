@@ -39,7 +39,8 @@ PostHog 프로젝트는 **하나**다(무료 요금제는 프로젝트 1개). �
 | 설정 | 권장 | 이유 |
 |---|---|---|
 | 내부 · 테스트 사용자 필터 | `environment = production` | 프로젝트가 하나라 개발 중 조작이 같은 곳에 쌓인다 |
-| Discard client IP data | 켠다 | 요청의 IP가 PostHog에 닿는다. 저장하지 않으려면 이 설정 |
+| Discard client IP data | 켠다 — **2026-09-30 켰다** | 요청의 IP가 PostHog에 닿는다. 저장하지 않으려면 이 설정. 나라 추정(GeoIP)은 IP를 버리기 전에 돈다 |
+| GeoIP 변환(Data pipelines → Transformations) | 나라 · 대륙 · 주 · 시간대만 남기도록 고친 코드 — **2026-09-30 v2** | 기본 템플릿은 도시 · 우편번호 · 좌표도 남긴다. 템플릿으로 되돌리지 않는다 |
 
 ## 테스트 데이터
 

@@ -45,8 +45,9 @@
 | Contact Info | Phone Number | 전화 로그인을 열 때만 | 예 | App Functionality |
 | Identifiers | User ID | 예 | 예 | App Functionality · Analytics |
 | Usage Data | Product Interaction | 예 (PostHog) | 예 (로그인 뒤 식별) | Analytics |
+| Location | Coarse Location | 예 (PostHog — IP로 나라 · 주 · 시간대 추정, IP는 저장 안 함) | 예 (로그인 뒤 식별) | Analytics |
 | Audio Data | — | ⚠ 확인 필요 | — | 기기 안 인식은 수집 아님. 서버 인식으로 넘어가면 Apple이 받는다(개발자가 받지 않음) |
-| Location · Contacts · Photos · Health · Financial · Purchases | — | 아니요 | — | 젬 결제는 목업 |
+| Precise Location · Contacts · Photos · Health · Financial · Purchases | — | 아니요 | — | 젬 결제는 목업 |
 
 ## 5. 결정이 필요한 것
 

@@ -22,8 +22,11 @@ We collect only what we need to run the App.
 - We create a user ID for your account and issue sign-in tokens.
 
 **Usage information**
-- We record how you use the App, such as which screens you open, which learning units you start, finish, or leave, and which settings you change. These records are linked to your user ID after you sign in.
-- We do not collect your precise location, contacts, photos, or advertising identifier, and we have turned off location lookup from your IP address in our analytics tool.
+- We record how you use the App, such as which screens you open; which learning units and episode stories you start, finish, skip, or leave, and at which scene; which notifications you open, tap, or delete; and which settings you change. Each record includes the time it happened and a session identifier.
+- After you sign in, these records are linked to your user ID, including records made earlier in the same session before you signed in. If you use the App without signing in, records are linked only to a random identifier that changes each time you open the App.
+- Our analytics tool uses your IP address to estimate your country, state or region, and time zone, and then discards the IP address without storing it. We do not keep your city or any more precise location.
+- We do not collect your device model, operating system version, precise location, contacts, photos, or advertising identifier.
+- We do not collect the answers you give in lessons or how long you study. Your learning progress stays on your device.
 
 **Voice and handwriting**
 - Speaking exercises use your microphone. Your speech is converted to text by Apple's speech recognition, on your device when your device supports it and otherwise by Apple's servers. We do not record, store, or receive your voice.

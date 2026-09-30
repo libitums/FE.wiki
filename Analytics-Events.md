@@ -86,8 +86,12 @@
 | `$lib` | 늘 `libitums-lynx` — 이 앱에서 왔다는 표시 |
 | `$lib_version` | 분석 라이브러리 버전 |
 | `environment` | 어디서 났나 — `production`(배포된 앱) · `development`(개발 · 시뮬레이터). **분석은 `production`만 본다** |
+| `$geoip_country_code` · `$geoip_country_name` | 나라 — PostHog가 IP로 추정한다(IP는 저장하지 않음). 2026-09-30부터 |
+| `$geoip_subdivision_1_code` · `_name` | 주 · 지방 |
+| `$geoip_continent_code` · `_name` | 대륙 |
+| `$geoip_time_zone` | 시간대 |
 
-위치 · 기기 모델 · OS 버전은 보내지 않는다.
+도시 · 좌표 · 기기 모델 · OS 버전은 없다.
 
 ## 앱이 아니라 PostHog가 만드는 이벤트
 
