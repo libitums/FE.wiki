@@ -1,6 +1,8 @@
 # Terms of Use (draft)
 
-> ⚠ 초안 — 법무 검토 전. `[대괄호]`를 채운 뒤 Notion에 붙인다. 젬은 지금 결제가 없다(목업) — 결제를 열 때 5절을 다시 본다.
+> ⚠ 초안 — 법무 검토 전. 남은 `[대괄호]`(효력일 · 방침 URL · 이메일)를 채운 뒤 Notion에 붙인다.
+> 2026-09-30 채움 — 운영자 · 최소 연령 · 관할. 로그인 수단에서 전화번호를 뺐다(숨김 중 — 되살리면 2절에 다시 넣는다).
+> 젬은 지금 결제가 없다 — 판매를 열기 전에 5절을 고친다. 7절 「in the App」은 앱 안 계정 삭제가 들어간 뒤의 문구다 — 그전에 게시하면 뺀다.
 
 ---
 
@@ -8,15 +10,15 @@
 
 Effective date: [Effective date]
 
-These Terms govern your use of the Duru app (the "App") provided by [Operator] ("we", "us"). By creating an account or using the App, you agree to these Terms and to our [Privacy Policy]. If you do not agree, do not use the App.
+These Terms govern your use of the Duru app (the "App") provided by YEONWOONG JUNG, an individual developer ("we", "us"). By creating an account or using the App, you agree to these Terms and to our [Privacy Policy](Privacy Policy URL). If you do not agree, do not use the App.
 
 ## 1. Eligibility
 
-You must be at least [Minimum age] years old to use the App.
+You must be at least 14 years old, or the minimum age required in your country if it is higher, to use the App.
 
 ## 2. Your account
 
-You sign in with Apple, Google, Facebook, or a phone number. You are responsible for activity under your account. Contact us if you think someone else has accessed it.
+You sign in with Apple, Google, or Facebook. You are responsible for activity under your account. Contact us if you think someone else has accessed it.
 
 ## 3. Using the App
 
@@ -31,15 +33,15 @@ The lessons, stories, characters, audio, and images in the App belong to us or o
 
 ## 5. Gems
 
-Gems are virtual items used only inside the App. They have no cash value, cannot be exchanged for money, and cannot be transferred. [If gems are sold: purchases are processed by Apple and are subject to Apple's terms; refunds are handled by Apple.]
+Gems are virtual items used only inside the App. They have no cash value, cannot be exchanged for money, and cannot be transferred. Gems cannot currently be purchased. If we start selling gems, purchases will be processed by Apple and subject to Apple's terms, refunds will be handled by Apple, and we will update these Terms before sales begin.
 
 ## 6. Changes and availability
 
-The App is in development. We may change, suspend, or stop any part of it. We will give notice in the App before significant changes where we can.
+The App is in development. We may change, suspend, or stop any part of it. We will give notice in the App before significant changes where we can. If we change these Terms, we will post the new version with a new effective date.
 
 ## 7. Ending your use
 
-You can stop using the App and delete your account at any time. We may suspend or end your access if you break these Terms.
+You can stop using the App and delete your account at any time in the App. We may suspend or end your access if you break these Terms.
 
 ## 8. Disclaimers and liability
 
@@ -51,8 +53,8 @@ These Terms are between you and us, not Apple. Apple is not responsible for the 
 
 ## 10. Governing law
 
-These Terms are governed by the laws of the Republic of Korea. [Court for disputes.]
+These Terms are governed by the laws of the Republic of Korea. Any dispute will be brought before the court with jurisdiction under the Civil Procedure Act of the Republic of Korea. If you are a consumer, you also keep any rights you have under the laws of the country where you live.
 
 ## 11. Contact
 
-[Operator] · [Contact email]
+YEONWOONG JUNG · [Contact email]
