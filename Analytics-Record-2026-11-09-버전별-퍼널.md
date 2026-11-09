@@ -6,18 +6,21 @@ Android 기준 · 2026-10-22 ~ 11-09 · 운영 환경 · 테스트 사용자 제
 
 ---
 
-## 핵심 세 가지
+## 핵심 네 가지
 
 **① 로그인 화면 통과율 53 ~ 61% → 78%**
 1.3.0에서 「Continue without an account」(비회원)가 생기며 크게 올랐다.
 
 **② 1.1.0만 유독 나빴다**
 설치 대비 가입이 **33%** 로, 다른 버전(54 ~ 70%)의 절반 수준이다.
-처음 실행 때 스플래시가 콘텐츠를 다 받을 때까지 1 ~ 5분씩 붙잡아 둔 탓이다(5장). 1.2.0에서 고쳤다.
+처음 실행 때 스플래시가 콘텐츠를 다 받을 때까지 1 ~ 5분씩 붙잡아 둔 탓이다(6장). 1.2.0에서 고쳤다.
 
 **③ 가입한 사람의 26%가 첫 레슨을 열지 않는다**
 튜토리얼 컷을 보다 나가거나, 컷이 끝난 뒤 지도에서 레슨 1을 누르지 않는다.
 다운로드 시트와 로딩 지연은 원인이 아니다.
+
+**④ 튜토리얼 레슨 2에서 34%가 막힌다**
+두 번째 문항 「듣고 문장 만들기」(S2-02) 정답률이 **19 ~ 22%** 다. 레슨 2는 두 문항뿐이라 이것 하나를 다시 풀기에서도 못 고치면 레슨이 실패다(4장).
 
 ---
 
@@ -45,7 +48,7 @@ PostHog [가입 퍼널 단계별 이탈](https://us.posthog.com/project/632540/i
 
 ⑦은 어느 에피소드의 파이널이든 센다. 1.3.0에서 파이널을 통과한 317명 중 312명(98%)이 처음 통과한 것이 튜토리얼(`u00-tutorial`) 파이널이라, 이 퍼널에서는 튜토리얼 파이널 통과율로 읽어도 된다. 딱 맞추려면 `episodeId = u00-tutorial` 조건을 붙인다.
 
-가장 크게 빠지는 곳은 ② → ③(−238, 로그인 화면에서 나감)과 ④ → ⑤(−179, 첫 레슨을 열지 않음 — 3장)이다.
+가장 크게 빠지는 곳은 ② → ③(−238, 로그인 화면에서 나감)과 ④ → ⑤(−179, 첫 레슨을 열지 않음 — 3장), ⑥ → ⑦(−239, 대부분 튜토리얼 레슨 2에서 막힘 — 4장)이다.
 
 ---
 
@@ -106,18 +109,64 @@ PostHog [가입 퍼널 단계별 이탈](https://us.posthog.com/project/632540/i
 레슨 시작   585   (−72)  ◀ 구멍 2
 ```
 
+**튜토리얼 첫 레슨까지의 화면** — 누르면 크게 열린다.
+
+<table>
+<tr><td align="center" valign="top"><a href="images/funnel/tutorial-0-map-guide.jpg"><img src="images/funnel/tutorial-0-map-guide.jpg" width="260"></a><br><b>여정 시작 직후 지도 — 표지 안내</b></td><td align="center" valign="top"><a href="images/funnel/tutorial-1-cover.jpg"><img src="images/funnel/tutorial-1-cover.jpg" width="260"></a><br><b>표지 (Skip · Next)</b></td><td align="center" valign="top"><a href="images/funnel/tutorial-2-cut.jpg"><img src="images/funnel/tutorial-2-cut.jpg" width="260"></a><br><b>프롤로그 컷 (7장 중 마지막)</b></td></tr>
+<tr><td align="center" valign="top"><a href="images/funnel/tutorial-3-streak.jpg"><img src="images/funnel/tutorial-3-streak.jpg" width="260"></a><br><b>컷 뒤 「1 day streak」 창</b></td><td align="center" valign="top"><a href="images/funnel/tutorial-4-map.jpg"><img src="images/funnel/tutorial-4-map.jpg" width="260"></a><br><b>창을 닫은 뒤 지도 — 레슨 1을 직접 눌러야 함</b></td></tr>
+</table>
+
 **구멍 1 · 컷을 보다가 나감 — 112명**
 - 40명은 컷 도중 앱을 닫았다.
 - 36명은 뒤로 가기를 눌렀다.
 - 컷 화면에는 건너뛰기가 없다.
 
 **구멍 2 · 컷을 끝내고도 레슨을 열지 않음 — 72명**
-- 배너가 저절로 닫히고 **지도로 돌아간다.**
+- 「Episode start!」 배너가 저절로 닫히면 「1 day streak」 창이 뜨고, 그것을 닫으면 **지도로 돌아간다.**
 - 지도에서 레슨 1을 직접 눌러야 하는데, 여기서 멈춘다.
 
 ---
 
-## 4. 원인이 아닌 것
+## 4. 튜토리얼 안에서 빠지는 곳 — 레슨 2 (1.3.0)
+
+튜토리얼은 표지(스페셜 유닛) → 레슨 1 · 2 · 3 → 파이널 테스트다. 이벤트는 단위마다 다 잡힌다 — 레슨은 `episode_lesson_started` / `episode_lesson_finished`(`unitKey` S1 · S2 · S3, 판정 `verdict`), 파이널은 같은 두 이벤트의 `unitKey = RP`와 `episode_final_passed`.
+
+| 단위 | 시작 | 통과 | 실패한 적 있음 | 다음 단위로 |
+|---|--:|--:|--:|--:|
+| 레슨 1 (S1) | 664 | 567 | 14 | 561 |
+| **레슨 2 (S2)** | **561** | **368** | **255** | **367** |
+| 레슨 3 (S3) | 367 | 330 | 6 | 329 |
+| 파이널 (RP) | 329 | 314 | 70 | — |
+
+1.3.0 Android 사람 수. 레슨 2는 시작한 사람의 **34%(193명)** 가 통과하지 못하고, 실패가 696번(1인 평균 2.5번 시작)이다. 퍼널 ⑥ → ⑦(517 → 278)의 빠짐 대부분이 여기다.
+
+**막히는 문항은 S2-02 하나다**
+
+| 문항 | 종류 | 정답률 |
+|---|---|--:|
+| S1-02 | 그림 맞추기 | 95% |
+| S1-04 | 듣고 고르기 | 90% |
+| S1-05 | 음절 조립 | 34% |
+| S2-01 | 빈칸 채우기 | 86% |
+| **S2-02** | **듣고 문장 만들기** | **19 ~ 22%** |
+| S3-01 · 02 · 04 | 대사 고르기 · 순서 · 문화 | 81 ~ 90% |
+
+- 틀린 문항은 레슨 끝에 다시 풀 수 있다. 그래도 레슨 2의 실패는 거의 다 「2문항 중 1개 맞음」(665건)이다 — S2-02를 다시 풀어도 못 고친다.
+- 레슨 1의 음절 조립(34%)도 어렵지만 3문항이라 2개 맞으면 통과한다(311건). 레슨 2는 2문항이라 하나만 놓쳐도 실패다.
+- S2-02는 글자 · 뜻 없이 소리만 듣고 다섯 조각에서 고른다. 조각에 비슷한 「처음이세요?」와 「처음이에요!」가 함께 있다.
+
+**원인 후보 (확인 전)** — 녹음이 안 나오는 기기([#359](https://github.com/libitums/FE/pull/359)에 이 문항 녹음이 일부 기기에서 빠지던 문제가 적혀 있다) · 비슷한 조각 · 문항 자체의 난이도. 이벤트에 사용자가 만든 답이 남지 않아 가르지 못한다. 다시 듣기 횟수(`replayCount`)는 평균 0인데, 레슨 1 듣기 문항도 0이라 값이 실리는지부터 봐야 한다.
+
+**튜토리얼 레슨 · 파이널 화면** — 누르면 크게 열린다.
+
+<table>
+<tr><td align="center" valign="top"><a href="images/funnel/step5-lesson.jpg"><img src="images/funnel/step5-lesson.jpg" width="260"></a><br><b>레슨 1 — 첫 단어</b></td><td align="center" valign="top"><a href="images/funnel/tutorial-6-s2-02.jpg"><img src="images/funnel/tutorial-6-s2-02.jpg" width="260"></a><br><b>레슨 2 — S2-02 듣고 문장 만들기</b></td><td align="center" valign="top"><a href="images/funnel/tutorial-7-s3.jpg"><img src="images/funnel/tutorial-7-s3.jpg" width="260"></a><br><b>레슨 3 — 대화 순서</b></td></tr>
+<tr><td align="center" valign="top"><a href="images/funnel/tutorial-8-final.jpg"><img src="images/funnel/tutorial-8-final.jpg" width="260"></a><br><b>파이널 테스트</b></td><td align="center" valign="top"><a href="images/funnel/step7-final.jpg"><img src="images/funnel/step7-final.jpg" width="260"></a><br><b>파이널 결과</b></td></tr>
+</table>
+
+---
+
+## 5. 원인이 아닌 것
 
 **로딩 지연** — 지연이 있든 없든 첫 레슨 시작률이 **77%** 로 같다.
 
@@ -127,7 +176,7 @@ PostHog [가입 퍼널 단계별 이탈](https://us.posthog.com/project/632540/i
 
 ---
 
-## 5. 1.1.0이 나빴던 이유
+## 6. 1.1.0이 나빴던 이유
 
 **처음 실행한 사람이 스플래시에서 1 ~ 5분씩 기다렸다.**
 - 11-02에 콘텐츠 수준 3 판(그림 · 음성 포함)을 버킷에 올렸다. 1.1.0은 수준 3 목록(`manifests/level-3.json`)을 처음 읽은 버전이다([#345](https://github.com/libitums/FE/pull/345)). 1.0.0은 수준 2 목록을 읽는다.
@@ -164,15 +213,16 @@ PostHog [가입 퍼널 단계별 이탈](https://us.posthog.com/project/632540/i
 
 ---
 
-## 6. 다음 할 일
+## 7. 다음 할 일
 
 1. **컷이 끝나면 레슨 1로 바로 보낸다.** 배너에 「Start Lesson 1」 버튼을 둔다. → [시안](https://claude.ai/artifact/QYUbhZWmJ7KP32GTdYdUt4)
    목표: 첫 레슨 시작 **74% → 85%**
-2. **컷 화면에 건너뛰기와 진행 표시를 둔다.**
-3. **비회원에게 로그인을 권한다.** 레슨을 끝낸 순간이 좋다. 지금은 3%만 로그인한다.
-4. **스플래시 대기를 지켜본다.** `episode_update_splash_closed`의 `waitMs` 90번째 값을 대시보드에 올리고, 콘텐츠를 크게 올린 뒤 몇 초를 넘으면 바로 본다. 1.1.0의 나머지 몫은 그 기간 Meta 광고 변경부터 확인한다.
-5. **빠진 이벤트를 넣는다.** 다운로드 시트 노출 · 선택, 파이널 시작 · 실패.
-6. **1주 뒤 다시 잰다.**
+2. **튜토리얼 레슨 2를 고친다.** 쉬운 문항을 하나 더해 3문항으로 만들거나, S2-02에서 헷갈리는 조각(「처음이에요!」)을 뺀다. 목표: 레슨 2 통과 66% → 85%.
+3. **컷 화면에 건너뛰기와 진행 표시를 둔다.**
+4. **비회원에게 로그인을 권한다.** 레슨을 끝낸 순간이 좋다. 지금은 3%만 로그인한다.
+5. **스플래시 대기를 지켜본다.** `episode_update_splash_closed`의 `waitMs` 90번째 값을 대시보드에 올리고, 콘텐츠를 크게 올린 뒤 몇 초를 넘으면 바로 본다. 1.1.0의 나머지 몫은 그 기간 Meta 광고 변경부터 확인한다.
+6. **빠진 이벤트를 넣는다.** 다운로드 시트 노출 · 선택, 듣기 문항에서 사용자가 만든 답(S2-02 원인을 가르려고). 파이널 시작 · 실패는 이미 `unitKey = RP`로 잡힌다(4장).
+7. **1주 뒤 다시 잰다.**
 
 ---
 
