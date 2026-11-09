@@ -25,15 +25,23 @@ Android 기준 · 2026-10-22 ~ 11-09 · 운영 환경 · 테스트 사용자 제
 
 PostHog [가입 퍼널 단계별 이탈](https://us.posthog.com/project/632540/insights/T2brdHJT)의 7단계다. 순서 있음 · 전환 기간 3일 · 운영 환경 · 테스트 사용자 제외. 숫자는 1.3.0 Android(11-06 ~ 11-09), 막대와 비율은 첫 단계 대비. 화면은 2026-11-09 iOS 시뮬레이터에서 비회원으로 튜토리얼을 끝까지 하며 찍었다(분석 환경 development — 운영 숫자에 섞이지 않음).
 
-| 단계 | 화면 | 세는 이벤트 | 언제 나가나 | | 1.3.0 |
-|---|---|---|---|---|--:|
-| ① 온보딩 화면 | <img src="images/funnel/step1-onboarding.jpg" width="120"> | `entry_screen_viewed` · `screen = onboarding` | 소개 첫 장이 열릴 때 | `█████████████████████████` | 1,309 (100%) |
-| ② 로그인 화면 | <img src="images/funnel/step2-login.jpg" width="120"> | `entry_screen_viewed` · `screen = login` | 「Log in or Sign up」이 열릴 때 | `████████████████████▏` | 1,059 (81%) |
-| ③ 로그인 수단 선택 | <img src="images/funnel/step3-method.jpg" width="120"> | `entry_login_method_selected` | Google · Apple · 비회원을 누를 때. 그림은 누른 뒤 첫 화면(이름 입력) | `███████████████▋` | 821 (63%) |
-| ④ 여정 시작 | <img src="images/funnel/step4-journey.jpg" width="120"> | `entry_completed` | 이름 · 나라 · 언어를 고른 뒤 「Your journey awaits」에서 Start를 누를 때 | `██████████████▊` | 776 (59%) |
-| ⑤ 레슨 시작 | <img src="images/funnel/step5-lesson.jpg" width="120"> | `episode_lesson_started` | 지도에서 레슨 카드의 Start를 눌러 첫 문항이 열릴 때. 그 사이 튜토리얼 표지 · 프롤로그 컷 7장이 있다(3장) | `███████████▍` | 597 (46%) |
-| ⑥ 레슨 완료 | <img src="images/funnel/step6-complete.jpg" width="120"> | `episode_lesson_finished` | 레슨 결과 화면 | `█████████▉` | 517 (40%) |
-| ⑦ 파이널 통과 | <img src="images/funnel/step7-final.jpg" width="120"> | `episode_final_passed` (에피소드 조건 없음 — 사실상 튜토리얼 파이널) | 파이널 테스트 결과 화면(「Continue story」) | `█████▎` | 278 (21%) |
+| 단계 | 세는 이벤트 | 언제 나가나 | | 1.3.0 |
+|---|---|---|---|--:|
+| ① 온보딩 화면 | `entry_screen_viewed` · `screen = onboarding` | 소개 첫 장이 열릴 때 | `█████████████████████████` | 1,309 (100%) |
+| ② 로그인 화면 | `entry_screen_viewed` · `screen = login` | 「Log in or Sign up」이 열릴 때 | `████████████████████▏` | 1,059 (81%) |
+| ③ 로그인 수단 선택 | `entry_login_method_selected` | Google · Apple · 비회원을 누를 때. 그림은 누른 뒤 첫 화면(이름 입력) | `███████████████▋` | 821 (63%) |
+| ④ 여정 시작 | `entry_completed` | 이름 · 나라 · 언어를 고른 뒤 「Your journey awaits」에서 Start를 누를 때 | `██████████████▊` | 776 (59%) |
+| ⑤ 레슨 시작 | `episode_lesson_started` | 지도에서 레슨 카드의 Start를 눌러 첫 문항이 열릴 때. 그 사이 튜토리얼 표지 · 프롤로그 컷 7장이 있다(3장) | `███████████▍` | 597 (46%) |
+| ⑥ 레슨 완료 | `episode_lesson_finished` | 레슨 결과 화면 | `█████████▉` | 517 (40%) |
+| ⑦ 파이널 통과 | `episode_final_passed` (에피소드 조건 없음 — 사실상 튜토리얼 파이널) | 파이널 테스트 결과 화면(「Continue story」) | `█████▎` | 278 (21%) |
+
+**단계별 화면** — 누르면 크게 열린다.
+
+<table>
+<tr><td align="center" valign="top"><a href="images/funnel/step1-onboarding.jpg"><img src="images/funnel/step1-onboarding.jpg" width="260"></a><br><b>① 온보딩 화면</b></td><td align="center" valign="top"><a href="images/funnel/step2-login.jpg"><img src="images/funnel/step2-login.jpg" width="260"></a><br><b>② 로그인 화면</b></td><td align="center" valign="top"><a href="images/funnel/step3-method.jpg"><img src="images/funnel/step3-method.jpg" width="260"></a><br><b>③ 로그인 수단 선택 → 이름 입력</b></td></tr>
+<tr><td align="center" valign="top"><a href="images/funnel/step4-journey.jpg"><img src="images/funnel/step4-journey.jpg" width="260"></a><br><b>④ 여정 시작 (Start)</b></td><td align="center" valign="top"><a href="images/funnel/step5-lesson.jpg"><img src="images/funnel/step5-lesson.jpg" width="260"></a><br><b>⑤ 레슨 시작</b></td><td align="center" valign="top"><a href="images/funnel/step6-complete.jpg"><img src="images/funnel/step6-complete.jpg" width="260"></a><br><b>⑥ 레슨 완료</b></td></tr>
+<tr><td align="center" valign="top"><a href="images/funnel/step7-final.jpg"><img src="images/funnel/step7-final.jpg" width="260"></a><br><b>⑦ 파이널 통과</b></td></tr>
+</table>
 
 ⑦은 어느 에피소드의 파이널이든 센다. 1.3.0에서 파이널을 통과한 317명 중 312명(98%)이 처음 통과한 것이 튜토리얼(`u00-tutorial`) 파이널이라, 이 퍼널에서는 튜토리얼 파이널 통과율로 읽어도 된다. 딱 맞추려면 `episodeId = u00-tutorial` 조건을 붙인다.
 
