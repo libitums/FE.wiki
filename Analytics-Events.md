@@ -1,6 +1,6 @@
 # 이벤트 사전
 
-앱이 PostHog로 보내는 이벤트 23개다. 영역별로 나눴다.
+앱이 PostHog로 보내는 이벤트를 영역별로 나눠 적는다(학습 문항 `episode_item_answered` 포함).
 
 - 정본은 저장소 코드다. 여기와 다르면 코드가 맞다.
 - 값은 모두 문자열 또는 참/거짓이다. 숫자 값은 없다.
@@ -70,6 +70,27 @@
 - `Skip`을 누른 것만으로는 아무것도 오지 않는다. 모달에서 「계속 보기」를 고른 횟수는 재지 않는다.
 - 표지는 에피소드의 **첫 유닛**이다. 끝내야 그 에피소드의 나머지가 열린다(#153).
 - 끝낸 표지는 저장되지 않아 **앱을 켤 때마다 다시 지난다.** 끝낸 표지를 맵에서 다시 열어도 `episode_intro_viewed`가 온다.
+
+## 학습 문항
+
+| 이벤트 | 언제 | 함께 오는 값 |
+|---|---|---|
+| `episode_item_answered` | 채점 문항이 **처음 판정될 때** 문항당 한 번 | 아래 표 |
+
+| 값 | 뜻 |
+|---|---|
+| `episodeId` · `unitKey` · `itemId` | 문항 |
+| `itemType` | 채점 유형(듣기 · 그림 · 빈칸 · 대답 · 역할 대사 · 번역 · 조사 · 문화 확인 · 듣고 조립 · 문장 조립 · 대화 조립 · 음절 조립 · 낱말 말하기) |
+| `result` | `correct` · `incorrect` · `skipped`(낱말 말하기 Skip) |
+| `density` | `regular` · `compact`(작은 화면) |
+| `contentVersion` (2026-11-16~) | 그 에피소드 판의 버전. 판이 준비되지 않았으면 없음 |
+| `contentSource` (2026-11-16~) | `bundled`(앱 내장) · `remote`(버킷에서 받은 판) |
+| `contentLevel` (2026-11-16~) | 원격 판을 받은 매니페스트 수준(`"4"` · `"5"`). 내장판은 없음 |
+| `selectedAnswer` (2026-11-16~) | 처음 고른 보기 · 타일의 **자리표시자 치환 전 콘텐츠 원문**(예 `{이름}(으)로 예약했어요.` — 학습자 이름 · 나라는 싣지 않는다). 문장 · 듣고 조립은 공백, 대화 조립은 놓은 턴만(첫 턴 제외) ` \| `, 음절 조립은 이음 없이 잇는다. 직접 입력 · 말하기 결과는 없음 |
+| `skipReason` (2026-11-16~) | `skipped`일 때만 — `user`(말할 수 있는데 Skip) · `unavailable:dictation-off` · `unavailable:blocked` · `unavailable:failed` |
+
+- 정본 속성표는 저장소 [ADR-0084](https://github.com/libitums/FE/blob/main/docs/adr/0084-lesson-item-redesign.md) 「측정」이다.
+- 같은 문항 id라도 판마다 내용이 다르다. 정답률은 `contentVersion`으로 갈라 읽는다.
 
 ## 값 풀이
 
