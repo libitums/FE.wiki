@@ -17,3 +17,7 @@
 - [개요](Legal) — App Store에 필요한 것과 게시 전에 채울 자리
 - [Privacy Policy (draft)](Legal-Privacy-Policy) · [Terms of Use (draft)](Legal-Terms-of-Use) — Notion에 붙일 영어 초안
 - [검토 결과](Legal-Review) — 앱 안 약관 초안의 문제와 심사 전에 막힐 것
+
+## QA
+
+- [iOS 1.2.0 사용성 QA](QA-2026-11-20-iOS-1.2.0) — 2026-11-20 시뮬레이터 결과 · 실기기 체크리스트

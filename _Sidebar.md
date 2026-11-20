@@ -21,3 +21,6 @@
 - [Privacy Policy (draft)](Legal-Privacy-Policy)
 - [Terms of Use (draft)](Legal-Terms-of-Use)
 - [검토 결과](Legal-Review)
+
+**QA**
+- [iOS 1.2.0 (2026-11-20)](QA-2026-11-20-iOS-1.2.0)
